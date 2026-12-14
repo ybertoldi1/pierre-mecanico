@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Mecânico | Mecânico em Rio do Sul, SC, com hora marcada</title>
+<meta name="claude:search" content="Página de mecânico em Rio do Sul, SC, com agendamento: o cliente escolhe serviço, dia e período e o pedido abre pronto no WhatsApp. Tem serviços, como funciona o orçamento e perguntas frequentes, em vermelho e grafite.">
+<meta name="description" content="Mecânico em Rio do Sul, SC. Atendimento com hora marcada, direto com o mecânico: diagnóstico com scanner, injeção eletrônica, freios, suspensão, revisão e troca de óleo. Agende pelo WhatsApp.">
+<meta property="og:title" content="Pierre Mecânico · Mecânico em Rio do Sul, SC">
+<meta property="og:description" content="Hora marcada, orçamento por escrito antes de mexer. Agende pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Pierre Mecânico","description":"Mecânico em Rio do Sul, SC, com hora marcada: diagnóstico com scanner, injeção eletrônica, freios, suspensão, revisão e troca de óleo.","telephone":"+55-47-95555-0000","address":{"@type":"PostalAddress","addressLocality":"Rio do Sul","addressRegion":"SC","addressCountry":"BR"},"areaServed":["Rio do Sul","Laurentino","Aurora","Agronômica","Lontras"],"openingHours":["Mo-Fr 08:00-18:00","Sa 08:00-12:00"],"priceRange":"$$"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#eef0f2);--soft:light-dark(#5b6068,#a7adb5);--red:#c4161c;--red2:#8f0f14;--gph:#1d2024;--green:#1faa55;--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f3f4f6,#1b1e21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px;font-weight:800;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--gph);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+nav b{font:900 19px Archivo;display:flex;gap:8px;align-items:center}
+nav svg{width:24px;height:24px;color:#ff5a5f}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.wa:hover{filter:brightness(1.05)}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
+.hero p{font-size:19px;color:#ffe4e4}
+.hero ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.hero li{display:flex;gap:10px;align-items:center;font-weight:600}
+.hero li::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;flex:none}
+.car{position:absolute;left:-30px;bottom:-14px;width:min(520px,60%);opacity:.18}
+/* booking */
+.book{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.book h2{font-size:26px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:3px solid #1d6fe0;outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{color:var(--red)}
+.seg label:has(input:checked){border-color:var(--red);background:light-dark(#fff0f0,#2a1214)}
+.seg label:has(input:focus-visible){outline:3px solid #1d6fe0}
+.book .wa{width:100%;margin-top:16px;font-size:17px}
+.hero .book .msg{font-size:13px;color:var(--soft);margin:8px 0 0}
+.hero .book .err{color:var(--red);font-weight:700;font-size:14px;min-height:1em;margin:8px 0 0}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.svc div{background:var(--panel);border-radius:14px;padding:18px}
+.svc p{margin:0;color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.steps div{border-top:4px solid var(--red);padding-top:12px}
+.steps p{margin:0;font-size:15px;color:#c9ccd1}
+.dark{background:var(--gph);color:#fff}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+summary{font-weight:800;font-size:17px;cursor:pointer;min-height:24px}
+details p{margin:8px 0 0;color:var(--soft)}
+footer{background:var(--gph);color:#c9ccd1;font-size:14px}
+footer b{color:#fff}
+.demo{font-size:13px;color:#ffd0d0;margin-top:10px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc,.steps{grid-template-columns:minmax(0,1fr)}.hero p{font-size:17px}nav .wa{padding:8px 14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="wr" viewBox="0 0 64 64"><path d="M44 6a14 14 0 0 0-13 19L8 48a6 6 0 0 0 8 8l23-23a14 14 0 0 0 19-13l-8 8-9-3-3-9 8-8a14 14 0 0 0-2-2z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<nav><b><svg><use href="#wr"/></svg>Pierre Mecânico</b><a class="wa" id="navwa" href="#agendar">Agendar</a></nav>
+
+<header class="hero band">
+<svg class="car" viewBox="0 0 220 100" aria-hidden="true"><path d="M14 70c0-10 6-16 16-18l26-6 24-20c6-5 13-7 21-7h40c9 0 16 3 22 9l18 18 20 4c8 2 13 8 13 16v10H14z" fill="#fff"/><circle cx="58" cy="80" r="17" fill="#fff"/><circle cx="172" cy="80" r="17" fill="#fff"/></svg>
+<div class="in">
+<div>
+<h1>Mecânico em Rio do Sul, com hora marcada</h1>
+<p>Você fala direto com o mecânico. Um carro por vez, sem fila, e o orçamento vem por escrito antes de qualquer serviço.</p>
+<ul><li>Diagnóstico com scanner</li><li>Injeção, freios, suspensão e revisão</li><li>Foto da peça antes de trocar</li></ul>
+<p class="demo">Telefone e dados desta página são de exemplo.</p>
+</div>
+<form class="book" id="agendar" novalidate>
+<h2>Agendar horário</h2>
+<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: João">
+<label for="carro">Carro e ano</label><input id="carro" placeholder="Ex.: Gol 2015">
+<label for="serv">Serviço</label>
+<select id="serv"><option>Não sei o que é, preciso de diagnóstico</option><option>Troca de óleo e filtro</option><option>Revisão</option><option>Freios</option><option>Suspensão / barulho</option><option>Luz da injeção acesa / falhando</option><option>Embreagem</option><option>Outro</option></select>
+<div class="row">
+<div><label for="dia">Dia</label><input id="dia" type="date"></div>
+<div><label id="perlbl">Período</label><div class="seg" role="radiogroup" aria-labelledby="perlbl"><label><input type="radio" name="per" value="manhã" checked><span>Manhã</span></label><label><input type="radio" name="per" value="tarde"><span>Tarde</span></label></div></div>
+</div>
+<label for="obs">O que está acontecendo (opcional)</label><textarea id="obs" placeholder="Ex.: chiado quando freia"></textarea>
+<p class="err" id="err" aria-live="polite"></p>
+<a class="wa" id="go" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+<p class="msg">Abre o WhatsApp com a mensagem pronta. O horário é confirmado por lá, junto com o endereço.</p>
+</form>
+</div>
+</header>
+
+<section class="band" id="servicos">
+<div class="in">
+<h2>Serviços</h2>
+<div class="svc">
+<div><h3>Diagnóstico com scanner</h3><p>Luz acesa, falha, consumo alto. Leitura do sistema e explicação clara do que tem.</p></div>
+<div><h3>Injeção eletrônica</h3><p>Bicos, sensores, marcha lenta, carro falhando ou sem força.</p></div>
+<div><h3>Freios</h3><p>Pastilha, disco, fluido. Chiado e pedal baixo.</p></div>
+<div><h3>Suspensão</h3><p>Barulho em buraco, amortecedor, bieleta, bandeja.</p></div>
+<div><h3>Revisão e troca de óleo</h3><p>Óleo, filtros e checklist. Adesivo com a data da próxima troca.</p></div>
+<div><h3>Embreagem e outros</h3><p>Troca e regulagem. Não achou o seu? Pergunta no WhatsApp.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="in">
+<h2>Como funciona</h2>
+<div class="steps">
+<div><h3>Você agenda</h3><p>Pelo WhatsApp, com áudio, foto ou vídeo do problema.</p></div>
+<div><h3>O carro é avaliado</h3><p>No horário marcado, sem fila.</p></div>
+<div><h3>Orçamento por escrito</h3><p>Você aprova antes de qualquer serviço.</p></div>
+<div><h3>Peça velha na mão</h3><p>Você vê o que foi trocado.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="duvidas">
+<div class="in">
+<h2>Perguntas frequentes</h2>
+<details><summary>Onde fica?</summary><p>Em Rio do Sul, SC. O atendimento é na garagem do mecânico, com hora marcada; o endereço vai pelo WhatsApp quando o horário é confirmado.</p></details>
+<details><summary>Precisa marcar horário?</summary><p>Sim. Como é um mecânico só, cada carro tem o seu horário. Assim você não espera na fila.</p></details>
+<details><summary>Atende sábado?</summary><p>Sim, das 8h ao meio-dia. De segunda a sexta, das 8h às 18h.</p></details>
+<details><summary>Faz orçamento antes?</summary><p>Sempre. O orçamento vem por escrito, com o que precisa trocar, e nada é feito sem a sua aprovação.</p></details>
+<details><summary>Atende carro de outras cidades?</summary><p>Sim: Laurentino, Aurora, Agronômica, Lontras e região, com hora marcada.</p></details>
+</div>
+</section>
+
+<footer class="band"><div class="in"><b>Pierre Mecânico</b> · Mecânico em Rio do Sul, SC · Seg a sex 8h–18h, sáb 8h–12h · WhatsApp (47) 9 5555-0000<br>Dados de exemplo.</div></footer>
+
+<script>
+{
+// TROQUE AQUI: número do WhatsApp (55 + DDD + número, só dígitos)
+const WHATS="5547955550000";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const t=new Date(),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);
+if(tm.getDay()===0)tm.setDate(tm.getDate()+1);
+$('dia').min=iso(t);$('dia').value=iso(tm);
+const base='https://wa.me/'+WHATS;
+$('navwa').href=base+'?text='+encodeURIComponent('Oi! Quero agendar um horário.');
+$('navwa').target='_blank';$('navwa').rel='noopener';
+function fmt(v){if(!v)return'';const[y,m,d]=v.split('-').map(Number);const dt=new Date(y,m-1,d);return['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dt.getDay()]+', '+pad(d)+'/'+pad(m)}
+function check(){const v=$('dia').value;if(!v)return'';const[y,m,d]=v.split('-').map(Number);const dt=new Date(y,m-1,d);if(dt.getDay()===0)return'Domingo não tem atendimento. Escolha outro dia.';if(dt.getDay()===6&&document.querySelector('[name=per]:checked').value==='tarde')return'Sábado é só de manhã.';return''}
+function build(){
+const per=document.querySelector('[name=per]:checked').value;
+const lines=['Oi! Quero agendar um horário.'];
+if($('nome').value.trim())lines.push('Nome: '+$('nome').value.trim());
+if($('carro').value.trim())lines.push('Carro: '+$('carro').value.trim());
+lines.push('Serviço: '+$('serv').value);
+if($('dia').value)lines.push('Dia: '+fmt($('dia').value)+', de '+per);
+if($('obs').value.trim())lines.push('O que está acontecendo: '+$('obs').value.trim());
+$('go').href=base+'?text='+encodeURIComponent(lines.join('\n'));
+$('err').textContent=check();
+}
+$('agendar').addEventListener('input',build);
+$('agendar').addEventListener('change',build);
+$('go').addEventListener('click',e=>{const er=check();if(er){e.preventDefault();$('err').textContent=er}});
+$('agendar').addEventListener('submit',e=>e.preventDefault());
+build();
+}
+</script>
+</body>
+</html>

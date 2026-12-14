@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feito com IA para a oficina</title>
+<meta name="claude:search" content="Vitrine do que a IA fez para uma oficina mecânica: cartão de visita pronto para imprimir, site para os clientes dentro de um celular e um assistente de WhatsApp com IA que responde de verdade ao que se digita. Página vermelha e grafite, para ler no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#eef0f2);--soft:light-dark(#5b6068,#a7adb5);--red:#c4161c;--red2:#8f0f14;--gph:#1d2024;--blue:#1d6fe0;--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f3f4f6,#1b1e21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:0 0 1em;max-width:60ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--gph);color:#fff}
+.hero p{font-size:18px;color:#c9ccd1}
+.done{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.done a{display:flex;gap:12px;align-items:center;background:#262a2f;border:1px solid #353a40;border-radius:14px;padding:16px;text-decoration:none;color:#fff;min-height:44px}
+.done u{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-decoration:none;font-weight:900}
+.done b{display:block;font-size:18px;line-height:1.2}
+.done small{color:#aab0b8;font-size:14px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.alt{background:var(--panel)}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.side{display:grid;gap:18px;justify-items:center}
+/* card */
+.card{width:min(360px,100%);aspect-ratio:9/5;border-radius:10px;box-shadow:0 16px 34px rgba(0,0,0,.28);position:relative;overflow:hidden;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.c1{background:var(--red);color:#fff}
+.c1 strong{font:900 30px/1 Archivo}
+.c1 small{font-size:13px;color:#ffd6d6}
+.c1 .stripe{position:absolute;right:-40px;top:0;bottom:0;width:120px;background:var(--gph);transform:skewX(-14deg)}
+.c1 svg{position:absolute;right:18px;top:50%;translate:0 -50%;width:62px}
+.c2{background:#fff;color:#16181b;flex-direction:row;gap:14px;align-items:center;border:1px solid var(--line)}
+.c2 ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5}
+.c2 li b{font-size:15px}
+.qr{width:100px;flex:none}.qr svg{width:100%;height:auto;display:block}
+.qr small{display:block;text-align:center;font-size:13px;font-weight:700}
+.sheetmini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;width:min(220px,70%);aspect-ratio:210/297;background:#fff;padding:12px 8px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.2);align-content:center}
+.sheetmini i{aspect-ratio:9/5;background:var(--red);border-radius:1px}
+/* phone */
+.phone{width:min(340px,100%);background:#0d0f11;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.scr{border-radius:28px;overflow:hidden;height:600px;display:flex;flex-direction:column;background:#fff}
+/* mini site */
+.site{overflow-y:auto;color:#16181b;background:#fff;font-size:14px;flex:1}
+.site header{background:var(--gph);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1}
+.site header b{font:900 16px Archivo}
+.site header span{background:#25d366;color:#05361a;border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px}
+.s-hero{background:var(--red);color:#fff;padding:22px 16px 26px;position:relative;overflow:hidden}
+.s-hero h4{font:900 26px/1.08 Archivo;margin:0 0 8px}
+.s-hero p{color:#ffe1e1;margin:0 0 14px}
+.wbtn{display:inline-block;background:#25d366;color:#05361a;font-weight:800;border-radius:999px;padding:10px 16px}
+.s-sec{padding:18px 16px;border-bottom:1px solid #eceef1}
+.s-sec h5{font:900 18px Archivo;margin:0 0 10px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.svc div{background:#f3f4f6;border-radius:10px;padding:10px;font-size:13px}
+.svc b{display:block;font-size:14px}
+.how li{margin-bottom:6px}
+.map{height:110px;border-radius:10px;background:linear-gradient(135deg,#e8ecef 25%,#dfe5e9 25% 50%,#e8ecef 50% 75%,#dfe5e9 75%) 0 0/28px 28px;position:relative;margin-top:8px}
+.map::after{content:"";position:absolute;left:50%;top:40%;width:18px;height:18px;background:var(--red);border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 4px #fff}
+.s-foot{background:var(--gph);color:#c9ccd1;padding:14px 16px;font-size:13px}
+/* whatsapp bot */
+.wa{background:#075e54;color:#fff;padding:14px;display:flex;gap:10px;align-items:center}
+.wa i{width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:900 15px Archivo;font-style:normal;flex:none}
+.wa b{display:block;font-size:15px}.wa small{font-size:13px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#efe7dd}
+.m{max-width:85%;padding:7px 10px;border-radius:10px;font-size:14px;line-height:1.4;color:#111;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-wrap}
+.m.me{align-self:flex-end;background:#d9fdd3}
+.m.sys{align-self:center;background:#1d2024;color:#fff;max-width:96%;border-left:4px solid var(--red)}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:#54656f}
+form{display:flex;gap:8px;padding:8px;background:#f0f0f0}
+input{flex:1;font:16px Archivo,sans-serif;border:0;border-radius:999px;padding:10px 14px;min-height:44px;background:#fff;color:#111}
+button{font:800 15px Archivo,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 16px;background:#075e54;color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600}
+.chips button:hover{border-color:var(--red)}
+.ia{display:flex;flex-wrap:wrap;gap:10px}
+.ia span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.alt .ia span{background:var(--bg)}
+.ia b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.dark{background:var(--red);color:#fff}
+.dark p{color:#ffe4e4;font-size:18px}
+footer{background:var(--gph);color:#c9ccd1;font-size:14px}
+@media(max-width:860px){.two,.done{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){body{font-size:17px}.lead,.hero p{font-size:17px}.scr{height:540px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wr" viewBox="0 0 64 64"><path d="M44 6a14 14 0 0 0-13 19L8 48a6 6 0 0 0 8 8l23-23a14 14 0 0 0 19-13l-8 8-9-3-3-9 8-8a14 14 0 0 0-2-2z" fill="currentColor"/></symbol></svg>
+
+<header class="hero band">
+<div class="in">
+<h1>Pierre, olha o que a IA já fez pra oficina</h1>
+<p>Tudo isto saiu numa noite, conversando com a IA em português, do jeito que eu falo contigo. Eu pedia, ela fazia, eu corrigia. Os dados são de exemplo: com os seus, fica pronto pra usar.</p>
+<div class="done">
+<a href="#cartao"><u>✓</u><span><b>Cartão de visita</b><small>Pronto pra mandar pra gráfica</small></span></a>
+<a href="#site"><u>✓</u><span><b>Site pros clientes</b><small>Abre no celular, com botão de WhatsApp</small></span></a>
+<a href="#bot"><u>✓</u><span><b>Robô do WhatsApp</b><small>Testa aí: digita como se fosse cliente</small></span></a>
+</div>
+</div>
+</header>
+
+<section class="band" id="cartao">
+<div class="in two">
+<div>
+<span class="tag">Feito pela IA</span>
+<h2>Cartão de visita, pronto pra imprimir</h2>
+<p class="lead">Eu pedi: "faz um cartão pra oficina, vermelho, com QR que abre o WhatsApp, 10 por folha pra imprimir frente e verso". Saiu isto, já no tamanho certo de gráfica (9 × 5 cm), em PDF.</p>
+<div class="ia"><span><b>Tempo</b>alguns minutos</span><span><b>Custo da IA</b>nada a mais</span><span><b>Pra mudar</b>é só pedir</span></div>
+</div>
+<div class="side">
+<div class="card c1"><div class="stripe"></div><svg style="color:#fff"><use href="#wr"/></svg><div><strong>Pierre<br>Mecânico</strong></div><div style="position:relative"><b>Diagnóstico · Injeção · Revisão</b><br><small>Bairro de Exemplo · Rio do Sul, SC · hora marcada</small></div></div>
+<div class="card c2"><div class="qr"><div id="qr"></div><small>Aponte a câmera</small></div><ul><li><b>(47) 9 5555-0000</b></li><li>Orçamento pelo WhatsApp</li><li>com foto e vídeo da peça</li><li>Seg a sex 8h–18h · Sáb 8h–12h</li></ul></div>
+<p class="note">Frente e verso. Nome, telefone e endereço de exemplo.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="site">
+<div class="in two">
+<div>
+<span class="tag">Feito pela IA</span>
+<h2>Site pros clientes, dentro do celular</h2>
+<p class="lead">O que o cliente vê quando procura a oficina: o que vocês fazem, como funciona o orçamento, horário, mapa e um botão que abre o WhatsApp. Arrasta pra cima dentro do celular pra ver tudo.</p>
+<p>Ele fica com o endereço da oficina na internet (uns R$ 40 por ano) e qualquer mudança, tipo horário de fim de ano, é só pedir pra IA.</p>
+<div class="ia"><span><b>Tempo</b>menos de uma hora</span><span><b>Hospedagem</b>grátis</span></div>
+</div>
+<div class="side">
+<div class="phone"><div class="scr"><div class="site" aria-label="Site da oficina de exemplo">
+<header><b>Pierre Mecânico</b><span>WhatsApp</span></header>
+<div class="s-hero"><h4>Mecânico de confiança, com hora marcada</h4><p>Atendimento na garagem, um carro por vez, direto com o mecânico. Diagnóstico com scanner, injeção, freios, suspensão e revisão. Orçamento com foto da peça, antes de mexer.</p><span class="wbtn">Chamar no WhatsApp</span></div>
+<div class="s-sec"><h5>O que a gente faz</h5><div class="svc">
+<div><b>Diagnóstico</b>Scanner e explicação clara</div><div><b>Injeção</b>Falha, luz acesa, consumo</div><div><b>Freios</b>Pastilha, disco, fluido</div><div><b>Suspensão</b>Barulho, amortecedor</div><div><b>Revisão</b>Óleo, filtros, checklist</div><div><b>Embreagem</b>Troca e regulagem</div>
+</div></div>
+<div class="s-sec"><h5>Como funciona o orçamento</h5><ol class="how"><li>Manda áudio, foto ou vídeo pelo WhatsApp.</li><li>O carro é avaliado e o orçamento vem por escrito.</li><li>Você aprova antes de qualquer serviço.</li><li>A peça velha é mostrada a você.</li></ol></div>
+<div class="s-sec"><h5>Horário</h5>Seg a sex, 8h às 18h · Sáb, 8h às 12h<br>Só com hora marcada pelo WhatsApp<br>Bairro de Exemplo · Rio do Sul, SC<div class="map" role="img" aria-label="Mapa"></div></div>
+<div class="s-foot">Pierre Mecânico · (47) 9 5555-0000</div>
+</div></div></div>
+<p class="note">Dados de exemplo.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="bot">
+<div class="in two">
+<div>
+<span class="tag">Feito pela IA · funcionando</span>
+<h2>Robô do WhatsApp: testa você mesmo</h2>
+<p class="lead">Escreve no celular ao lado como se fosse um cliente, do jeito que o povo escreve. A IA responde na hora como atendente da oficina: pergunta o carro, o ano, o defeito, pede foto e oferece horário. No fim, ela monta o resumo pro mecânico.</p>
+<p>Ela não dá preço nem fecha diagnóstico: isso é com você. Ela só atende enquanto você está debaixo do carro.</p>
+<p><b>Tenta uma dessas:</b></p>
+<div class="chips" id="chips"></div>
+<p class="note" id="mode">A IA responde de verdade quando a página é aberta no claude.ai.</p>
+</div>
+<div class="side">
+<div class="phone"><div class="scr">
+<div class="wa"><i>PM</i><div><b>Pierre Mecânico</b><small>assistente · online</small></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form id="f"><input id="msg" autocomplete="off" placeholder="Mensagem" aria-label="Mensagem"><button>Enviar</button></form>
+</div></div>
+<button id="reset" style="background:var(--gph)">Começar outra conversa</button>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="in">
+<h2>E isso é só o começo</h2>
+<p>A mesma IA lê o código do scanner e sugere o que testar, pesquisa preço de peça, escreve o orçamento por escrito pro cliente, lembra a troca de óleo e pede avaliação no Google. Pra quem trabalha sozinho, é como ter alguém no balcão: você continua sendo o mecânico e ela tira o resto do seu caminho.</p>
+</div>
+</section>
+
+<footer class="band"><div class="in">Feito pelo yuri com IA. Nome, telefone e endereço são de exemplo.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+try{const q=qrcode(0,'M');q.addData('https://wa.me/5547955550000');q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true});}catch(e){document.getElementById('qr').textContent='QR do WhatsApp';}
+
+const chat=document.getElementById('chat'),f=document.getElementById('f'),inp=document.getElementById('msg'),mode=document.getElementById('mode');
+const examples=["meu carro ta falhando quando acelero","quanto ta a troca de oleo?","vcs abrem sabado?","a luz da injeção acendeu do nada"];
+document.getElementById('chips').innerHTML=examples.map((e,i)=>`<button type="button" data-i="${i}">${e}</button>`).join('');
+
+const SYS=`Você é o assistente de WhatsApp do "Pierre Mecânico" (dados de exemplo), um mecânico que trabalha sozinho na garagem de casa, no Bairro de Exemplo, em Rio do Sul, SC, só com hora marcada. O endereço completo só é passado depois que o horário é confirmado (diga que ele chega por mensagem). Horário: seg a sex 8h às 18h, sábado 8h às 12h. Serviços: diagnóstico com scanner, injeção eletrônica, freios, suspensão, revisão e troca de óleo, embreagem. O mecânico é o Pierre.
+Regras: escreva como atendente simpático de oficina do interior de SC, português do Brasil informal, curto (1 a 3 frases, estilo WhatsApp), sem emoji em excesso. Nunca dê preço (diga que o Pierre passa o orçamento por escrito depois de ver o carro) e nunca feche diagnóstico (pode citar a causa mais comum como possibilidade). Descubra, uma pergunta por vez: carro, ano, km aproximado e o sintoma. Peça foto ou vídeo quando ajudar. Ofereça horário: amanhã 8h ou 14h. Quando o cliente escolher horário ou já tiver passado carro, ano e sintoma, preencha o resumo.
+Responda SOMENTE com JSON: {"resposta":"texto para o cliente","resumo":null ou "resumo curto para o Pierre: carro, ano, km, sintoma, causa provável, horário"}`;
+let hist=[],sample=null,busy=false;
+
+function add(cls,text){const d=document.createElement('div');d.className='m'+(cls?' '+cls:'');d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function reset(){hist=[];chat.innerHTML='';add('',"Oi! Aqui é o assistente do Pierre Mecânico. Me conta o que está acontecendo com o carro (pode mandar áudio, foto ou vídeo).")}
+reset();
+
+// respostas de reserva quando a IA não está disponível
+function canned(t){t=t.toLowerCase();const n=hist.filter(h=>h.role==='user').length;
+if(/s[aá]bado|hor[aá]rio|abre|aberto/.test(t))return{resposta:"O Pierre atende com hora marcada, de segunda a sexta, das 8h às 18h, e sábado das 8h às 12h. Quer marcar? Tem amanhã às 8h ou às 14h.",resumo:null};
+if(/pre[cç]o|quanto|valor|custa/.test(t))return{resposta:"O Pierre passa o orçamento por escrito depois de ver o carro, antes de mexer em qualquer coisa. Qual é o carro e o ano?",resumo:null};
+if(/\b(8|14)\s*h?\b|amanh/.test(t))return{resposta:"Fechado! Amanhã nesse horário. Já te mando o endereço aqui. O orçamento vem por escrito antes de qualquer serviço.",resumo:"Cliente marcou para amanhã. Ver conversa para carro e sintoma."};
+if(n<=1)return{resposta:"Entendi. Qual é o carro, o ano e mais ou menos quantos km ele tem?",resumo:null};
+if(n===2)return{resposta:"Obrigado! Consegue mandar um vídeo curto mostrando o problema? Tenho horário amanhã às 8h ou às 14h.",resumo:null};
+return{resposta:"Anotado! O Pierre vai olhar e te passa o orçamento por escrito. Amanhã às 8h ou às 14h, qual fica melhor?",resumo:null}}
+
+async function send(text){
+if(busy||!text.trim())return;busy=true;inp.value='';
+add('me',text);hist.push({role:'user',content:text});
+const ty=document.createElement('div');ty.className='typing';ty.textContent='digitando…';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;
+let out=null;
+if(sample){try{
+const conv=hist.map(h=>(h.role==='user'?'Cliente: ':'Assistente: ')+h.content).join('\n');
+out=await sample.json(SYS+'\n\nConversa até agora:\n'+conv+'\n\nResponda à última mensagem do cliente.',{modelTier:'quick',cache:false});
+if(!out||typeof out.resposta!=='string')out=null;
+}catch(e){if(e&&e.code==='not_granted'){sample=null;mode.textContent='Modo de demonstração: respostas prontas.'}out=null}}
+if(!out){await new Promise(r=>setTimeout(r,900));out=canned(text)}
+ty.remove();
+add('',out.resposta);hist.push({role:'assistant',content:out.resposta});
+if(out.resumo)add('sys','Para o Pierre: '+out.resumo);
+busy=false;inp.focus();
+}
+f.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(examples[+b.dataset.i])});
+document.getElementById('reset').addEventListener('click',reset);
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
+mode.textContent=sample?'A IA está respondendo de verdade, ao vivo.':'Modo de demonstração: respostas prontas. Aberta no claude.ai, a IA responde de verdade.'})();
+}
+</script>
+</body>
+</html>

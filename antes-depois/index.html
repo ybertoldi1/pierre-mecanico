@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes e depois</title>
+<meta name="claude:search" content="Ferramenta para montar post de antes e depois de serviço mecânico: escolhe a foto do antes e a do depois, escreve o serviço e o carro, e sai uma imagem pronta com a marca para Instagram, Status ou Story. Prévia ao vivo e botão para salvar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#eef0f2);--soft:light-dark(#5b6068,#a7adb5);--red:#c4161c;--gph:#1d2024;--line:light-dark(#dfe2e6,#2f343a);--panel:light-dark(#f3f4f6,#1b1e21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:18px max(4vw,16px)}
+h1{font:900 clamp(26px,4vw,40px)/1.05 Archivo;margin:0 0 4px}
+header p{margin:0;color:#ffe1e1}
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:24px max(4vw,16px);max-width:1240px;margin:0 auto;align-items:start}
+.ctl{display:grid;gap:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:900;font-size:18px;margin-bottom:6px}
+label{font-weight:700;font-size:14px;display:grid;gap:4px}
+input[type=text],select{font:16px Archivo,sans-serif;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;min-height:90px;align-content:center;background:var(--panel)}
+.pick label.ok{border-style:solid;border-color:var(--red)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label:focus-within{outline:3px solid #1d6fe0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.go{min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font:800 17px Archivo,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d6fe0;outline-offset:2px}
+.out{display:grid;gap:10px;justify-items:center;position:sticky;top:12px}
+.out img{max-width:100%;max-height:78vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#ddd}
+.note{font-size:13px;color:var(--soft);text-align:center}
+.tip{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px}
+.tip b{display:block}
+details summary{cursor:pointer;font-weight:800;min-height:32px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.out{position:static;order:-1}}
+</style>
+</head>
+<body>
+<header><h1>Antes e depois</h1><p>Escolhe as duas fotos, escreve o serviço e o carro. A imagem sai pronta pra postar.</p></header>
+<main>
+<div class="ctl">
+<fieldset><legend>Fotos</legend>
+<div class="pick">
+<label id="lA"><input type="file" accept="image/*" id="fA"><b>Foto do antes</b><span class="note" id="nA">toque para escolher</span></label>
+<label id="lB"><input type="file" accept="image/*" id="fB"><b>Foto do depois</b><span class="note" id="nB">toque para escolher</span></label>
+</div>
+<label>Ajustar a foto do antes<input type="range" id="pA" min="0" max="100" value="50"></label>
+<label>Ajustar a foto do depois<input type="range" id="pB" min="0" max="100" value="50"></label>
+</fieldset>
+<fieldset><legend>Texto</legend>
+<label>Serviço<input type="text" id="tS" value="Troca de pastilhas de freio"></label>
+<label>Carro<input type="text" id="tC" value="Gol 2015"></label>
+<label>Frase curta (opcional)<input type="text" id="tF" value="O chiado acabou."></label>
+</fieldset>
+<fieldset><legend>Formato</legend>
+<div class="seg" id="fmt"><button type="button" data-f="post" aria-pressed="true">Post</button><button type="button" data-f="story" aria-pressed="false">Status / Story</button><button type="button" data-f="quad" aria-pressed="false">Quadrado</button></div>
+</fieldset>
+<details><summary>Marca e WhatsApp</summary>
+<fieldset style="margin-top:8px">
+<label>Nome<input type="text" id="bN" value="Pierre Mecânico"></label>
+<label>Linha de baixo<input type="text" id="bW" value="Rio do Sul · WhatsApp (47) 9 5555-0000"></label>
+</fieldset></details>
+<button class="go" id="save" type="button">Salvar imagem</button>
+<p class="note" id="msg">No celular, também dá pra segurar o dedo na imagem e salvar.</p>
+<div class="tip"><b>Pra foto ficar boa</b>Mesmo ângulo e mesma luz nas duas. Tira a do antes antes de tocar na peça. Placa do carro e rosto do cliente não aparecem sem permissão.</div>
+</div>
+<div class="out"><img id="img" alt="Prévia da imagem de antes e depois"><p class="note">Exemplo com fotos de mentira até você escolher as suas.</p></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SIZES={post:[1080,1350],story:[1080,1920],quad:[1080,1080]};
+let fmt='post',imgA=null,imgB=null,dl=null;
+const cv=document.createElement('canvas');const ctx=cv.getContext('2d');
+
+try{const s=JSON.parse(localStorage.getItem('ad-marca')||'null');if(s){$('bN').value=s.n;$('bW').value=s.w}}catch(e){}
+
+function load(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+function fake(label,dark){const c=document.createElement('canvas');c.width=900;c.height=700;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,900,700);gr.addColorStop(0,dark?'#4a4e55':'#9aa3ad');gr.addColorStop(1,dark?'#1e2125':'#5d6670');g.fillStyle=gr;g.fillRect(0,0,900,700);
+g.fillStyle=dark?'#2b2b2b':'#c9ccd1';g.beginPath();g.arc(450,350,230,0,7);g.fill();g.fillStyle=dark?'#6b4a2e':'#e8eaed';g.fillRect(300,250,300,200);g.fillStyle=dark?'#3a2a1c':'#aeb4bb';for(let k=0;k<6;k++)g.fillRect(310+k*50,260,8,180);
+g.fillStyle='rgba(255,255,255,.85)';g.font='700 40px Archivo,sans-serif';g.textAlign='center';g.fillText(label,450,640);return c}
+const sampleA=fake('exemplo: pastilha gasta',true),sampleB=fake('exemplo: pastilha nova',false);
+
+function cover(img,x,y,w,h,pos){const iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;const p=pos/100;const sx=(iw-sw)*p,sy=(ih-sh)*p;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
+function tag(text,x,y,bg){ctx.font='900 46px Archivo,sans-serif';const w=ctx.measureText(text).width+48;ctx.fillStyle=bg;rr(x,y,w,72,36);ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(text,x+24,y+38);ctx.textBaseline='alphabetic'}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function fit(text,max,size,weight){ctx.font=`${weight} ${size}px Archivo,sans-serif`;while(ctx.measureText(text).width>max&&size>24){size-=2;ctx.font=`${weight} ${size}px Archivo,sans-serif`}return size}
+
+function draw(){
+const [W,H]=SIZES[fmt];cv.width=W;cv.height=H;
+const A=imgA||sampleA,B=imgB||sampleB;
+const foot=fmt==='quad'?250:300;const ph=H-foot;
+ctx.fillStyle='#1d2024';ctx.fillRect(0,0,W,H);
+if(fmt==='quad'){const w=(W-12)/2;cover(A,0,0,w,ph,+$('pA').value);cover(B,w+12,0,w,ph,+$('pB').value);ctx.fillStyle='#c4161c';ctx.fillRect(w,0,12,ph);tag('ANTES',28,28,'rgba(20,22,25,.85)');tag('DEPOIS',w+40,28,'#c4161c')}
+else{const h=(ph-12)/2;cover(A,0,0,W,h,+$('pA').value);cover(B,0,h+12,W,h,+$('pB').value);ctx.fillStyle='#c4161c';ctx.fillRect(0,h,W,12);tag('ANTES',36,36,'rgba(20,22,25,.85)');tag('DEPOIS',36,h+48,'#c4161c')}
+// rodapé
+const y0=ph;ctx.fillStyle='#c4161c';ctx.fillRect(0,y0,W,foot);
+ctx.fillStyle='#1d2024';ctx.beginPath();ctx.moveTo(W-230,y0);ctx.lineTo(W,y0);ctx.lineTo(W,H);ctx.lineTo(W-300,H);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff';ctx.textAlign='left';
+const s=$('tS').value.trim(),c=$('tC').value.trim(),f=$('tF').value.trim();
+let y=y0+(fmt==='quad'?78:88);
+let sz=fit(s,W-380,62,900);ctx.fillText(s,56,y);
+y+=sz*0.55+30;ctx.font='700 40px Archivo,sans-serif';ctx.fillStyle='#ffe1e1';ctx.fillText([c,f].filter(Boolean).join(' · '),56,y);
+ctx.font='600 32px Archivo,sans-serif';ctx.fillStyle='#ffffff';ctx.fillText($('bW').value.trim(),56,H-44);
+// marca
+ctx.textAlign='right';ctx.font='900 40px Archivo,sans-serif';const nm=$('bN').value.trim().split(' ');
+ctx.fillText(nm[0]||'',W-44,y0+foot/2-6);ctx.fillText(nm.slice(1).join(' '),W-44,y0+foot/2+40);ctx.textAlign='left';
+$('img').src=cv.toDataURL('image/jpeg',.9);
+try{localStorage.setItem('ad-marca',JSON.stringify({n:$('bN').value,w:$('bW').value}))}catch(e){}
+}
+
+async function pick(input,which){const file=input.files[0];if(!file)return;try{const im=await load(file);if(which==='A'){imgA=im;$('lA').classList.add('ok');$('nA').textContent=file.name}else{imgB=im;$('lB').classList.add('ok');$('nB').textContent=file.name}draw()}catch(e){$('msg').textContent='Não consegui abrir essa foto. Tenta outra (JPG ou PNG).'}}
+$('fA').addEventListener('change',e=>pick(e.target,'A'));
+$('fB').addEventListener('change',e=>pick(e.target,'B'));
+['pA','pB','tS','tC','tF','bN','bW'].forEach(id=>$(id).addEventListener('input',draw));
+$('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.f;for(const x of $('fmt').children)x.setAttribute('aria-pressed',x===b);draw()});
+$('save').addEventListener('click',async()=>{
+const name='antes-depois-'+($('tC').value.trim()||'carro').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';
+if(dl){try{const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));await dl.save({filename:name,data:blob});$('msg').textContent='Imagem salva.';return}catch(e){}}
+$('msg').textContent='Segura o dedo na imagem (ou clique com o botão direito) e escolha salvar.';
+});
+document.fonts.load('900 40px Archivo').then(draw,draw);draw();
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}})();
+}
+</script>
+</body>
+</html>
